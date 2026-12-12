@@ -21,6 +21,7 @@ struct ContentView: View {
                 switch(self.appState.contentBlockerEnabledState) {
                 case .disabled: return AnyView(InstructionsView())
                 case .enabled: return AnyView(EnabledView())
+                case .unavailable: return AnyView(InstructionsView(isStateUnavailable: true))
                 case .undetermined: return nil
                 }
             }
