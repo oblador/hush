@@ -9,6 +9,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         NSApplication.shared.windows.forEach { (window) in
             window.collectionBehavior = .fullScreenNone;
             window.tabbingMode = .disallowed;
+            // Paint the title bar area (and any uncovered edges) with the app color.
+            window.backgroundColor = NSColor(named: "AppBackgroundColor")
+            window.titlebarAppearsTransparent = true
         }
     }
 }

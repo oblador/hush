@@ -16,6 +16,8 @@ struct Instruction: View {
 }
 
 struct InstructionsView: View {
+    var isStateUnavailable = false
+
     #if os(macOS)
     let verticalSpacing: CGFloat = 10
     #else
@@ -25,10 +27,17 @@ struct InstructionsView: View {
     var body: some View {
         VStack (alignment: .leading, spacing: 30) {
             VStack (alignment: .leading, spacing: 10) {
-                Text("Hush is not enabled")
-                    .font(.title)
-                    .accessibilityIdentifier("extension disabled")
-                Text("Follow these steps to enable:")
+                if isStateUnavailable {
+                    Text("Couldn't check if Hush is enabled")
+                        .font(.title)
+                        .accessibilityIdentifier("extension state unavailable")
+                    Text("If it isn't, follow these steps to enable:")
+                } else {
+                    Text("Hush is not enabled")
+                        .font(.title)
+                        .accessibilityIdentifier("extension disabled")
+                    Text("Follow these steps to enable:")
+                }
             }
 
             #if os(macOS)

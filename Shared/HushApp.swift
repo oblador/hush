@@ -26,7 +26,7 @@ struct HushApp: App {
                 print("Failed to get content blocker state")
                 print(error)
                 DispatchQueue.main.async {
-                    appState.contentBlockerEnabledState = .undetermined
+                    appState.contentBlockerEnabledState = .unavailable
                 }
             }
             if let state = state {
@@ -61,6 +61,9 @@ struct HushApp: App {
             CommandGroup(replacing: CommandGroupPlacement.newItem) {}
         }
         .windowStyle(HiddenTitleBarWindowStyle())
+        // Keep the window sized to the content's min/max frame so the
+        // yellow background always covers the whole window.
+        .windowResizability(.contentSize)
         #else
         WindowGroup {
             ZStack {
